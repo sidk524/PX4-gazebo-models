@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  QAV250 with the sensors of the real arl-canopy-drone vehicle, for airframe 4250_gz_qav250_oakdpro:
+    - OAK-D Pro depth (forward, upside down, tilted down)
+    - downward optical flow + rangefinder (EKF2_OF_CTRL 1, EKF2_RNG_CTRL 2 in the real params)
+    - model pose publisher: ground truth used as simulated Vicon (/model/qav250_oakdpro_0/pose)
+-->
+<sdf version='1.9'>
+  <model name='qav250_oakdpro'>
+    <self_collide>false</self_collide>
+    <include merge='true'>
+      <uri>model://qav250</uri>
+    </include>
+
+    <!--
+      Real left-camera pose relative to base_link, composed from the /tf_static chain in
+      bags/essential_viz_bag (base_link -> oak -> oak_rgb_camera_frame -> oak_right_camera_frame
+      -> oak_left_camera_frame). slam_navigation_launch.py publishes the same pose as the
+      base_link -> oak_left_camera_optical_frame TF in simulation: change both together.
+    -->
+    <include merge='true'>
+      <uri>model://oak_d_pro</uri>
+      <pose relative_to="base_link">0.108359 -0.037638 0.000805 3.133212 0.166879 -0.034505</pose>
+    </include>
+    <joint name="oak_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>oak_link</child>
+    </joint>
+
+    <!-- Downward optical flow and rangefinder; link names are what PX4's gz_bridge subscribes to -->
+    <include merge='true'>
+      <uri>model://optical_flow</uri>
+      <pose relative_to="base_link">0.03 0 -0.035 0 0 0</pose>
+    </include>
+    <joint name="optical_flow_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>flow_link</child>
+    </joint>
+    <include merge='true'>
+      <uri>model://LW20</uri>
+      <pose relative_to="base_link">-0.03 0 -0.03 0 1.57 0</pose>
+    </include>
+    <joint name="lidar_model_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>lw20_link</child>
+    </joint>
+    <joint name="lidar_sensor_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>lidar_sensor_link</child>
+    </joint>
+    <link name="lidar_sensor_link">
+      <pose relative_to="base_link">-0.03 0 -0.035 0 1.57 0</pose>
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>0.00001</ixx>
+          <iyy>0.00001</iyy>
+          <izz>0.00001</izz>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyz>0.0</iyz>
+        </inertia>
+      </inertial>
+      <sensor name='lidar' type='gpu_lidar'>
+        <pose>0 0 0 3.14 0 0</pose>
+        <update_rate>50</update_rate>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.02</min>
+            <max>8.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </ray>
+        <always_on>1</always_on>
+        <visualize>false</visualize>
+      </sensor>
+    </link>
+
+    <!-- Ground truth: the model pose only (ENU world, body FLU, like vrpn_mocap) -->
+    <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+      <publish_model_pose>true</publish_model_pose>
+      <publish_link_pose>false</publish_link_pose>
+      <publish_nested_model_pose>false</publish_nested_model_pose>
+      <publish_visual_pose>false</publish_visual_pose>
+      <publish_collision_pose>false</publish_collision_pose>
+      <publish_sensor_pose>false</publish_sensor_pose>
+      <use_pose_vector_msg>false</use_pose_vector_msg>
+      <update_frequency>100</update_frequency>
+    </plugin>
+  </model>
+</sdf>

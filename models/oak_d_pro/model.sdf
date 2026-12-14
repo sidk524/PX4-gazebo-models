@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Luxonis OAK-D Pro, matched to the real camera on the arl-canopy-drone QAV250.
+
+  The link frame is the LEFT mono camera (x forward, y left, z up): the real depth image is
+  aligned to the left rectified image (camera_params.yaml: i_aligned, i_board_socket_id 1).
+  Values come from the real camera's /oak/left/camera_info (bags/essential_viz_bag):
+    640x400, fx = fy = 400, no distortion  ->  horizontal_fov = 2*atan(320/400) = 1.3495 rad
+
+  One rgbd_camera gives both images RTAB-Map needs from the same viewpoint with identical
+  timestamps (it uses exact sync), like the real left image + aligned depth. Gazebo publishes
+    /oak/rgbd/image        colour image          -> bridged to /oak/left/image_rect
+    /oak/rgbd/depth_image  32FC1 depth, metres   -> bridged to /oak/stereo/image_raw
+    /oak/rgbd/camera_info                        -> bridged to /oak/left|stereo/camera_info
+  (bridges in ws_px4_ros/launch/slam_navigation_launch.py). ego-planner converts metres to mm itself.
+-->
+<sdf version='1.9'>
+  <model name='oak_d_pro'>
+    <pose>0 0 0 0 0 0</pose>
+    <self_collide>false</self_collide>
+    <static>false</static>
+    <link name="oak_link">
+      <inertial>
+        <mass>0.091</mass>
+        <inertia>
+          <ixx>0.00001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00007</iyy>
+          <iyz>0</iyz>
+          <izz>0.00007</izz>
+        </inertia>
+      </inertial>
+      <!-- Body is centred 37.5 mm from the left camera (75 mm baseline) and sits behind the lenses -->
+      <visual name="oak_visual">
+        <pose>-0.011 -0.0375 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.022 0.097 0.0295</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.15 0.15 0.15 1</diffuse>
+        </material>
+      </visual>
+      <collision name="oak_collision">
+        <pose>-0.011 -0.0375 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.022 0.097 0.0295</size>
+          </box>
+        </geometry>
+      </collision>
+      <sensor name="oak_rgbd" type="rgbd_camera">
+        <gz_frame_id>oak_left_camera_optical_frame</gz_frame_id>
+        <camera>
+          <horizontal_fov>1.3495</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>400</height>
+          </image>
+          <clip>
+            <near>0.2</near>
+            <far>10.0</far>
+          </clip>
+          <depth_camera>
+            <clip>
+              <near>0.2</near>
+              <far>10.0</far>
+            </clip>
+          </depth_camera>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>60</update_rate>
+        <visualize>false</visualize>
+        <topic>/oak/rgbd</topic>
+      </sensor>
+    </link>
+  </model>
+</sdf>
