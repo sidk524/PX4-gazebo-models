@@ -76,6 +76,31 @@
         <visualize>false</visualize>
         <topic>/oak/rgbd</topic>
       </sensor>
+      <!--
+        The camera's built-in IMU (real: BMI270 at 250 Hz, camera_params.yaml). It moves with the
+        camera, so comparing it with the flight controller's IMU gives the tilt angle. Its axes here
+        are the link's (x forward, y left, z up); the launch file publishes that as oak_imu_frame.
+        Bridged to /oak/imu/data. The accelerometer bias on z is the real camera's measured constant
+        offset of about 0.33 m/s^2; which axis it is on is a guess.
+      -->
+      <sensor name="oak_imu" type="imu">
+        <gz_frame_id>oak_imu_frame</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>250</update_rate>
+        <topic>/oak/imu</topic>
+        <imu>
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0.0</mean><stddev>0.002</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0.0</mean><stddev>0.002</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0.0</mean><stddev>0.002</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0.0</mean><stddev>0.03</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0.0</mean><stddev>0.03</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0.33</mean><stddev>0.03</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
     </link>
   </model>
 </sdf>
