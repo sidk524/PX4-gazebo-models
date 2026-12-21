@@ -2,17 +2,32 @@
 <!--
   Luxonis OAK-D Pro, matched to the real camera on the arl-canopy-drone QAV250.
 
-  The link frame is the LEFT mono camera (x forward, y left, z up): the real depth image is
-  aligned to the left rectified image (camera_params.yaml: i_aligned, i_board_socket_id 1).
-  Values come from the real camera's /oak/left/camera_info (bags/essential_viz_bag):
-    640x400, fx = fy = 400, no distortion  ->  horizontal_fov = 2*atan(320/400) = 1.3495 rad
+  The link frame is the real driver's `oak` frame (camera body, x forward, y left, z up). Sensor
+  poses below are the real driver's frame chain (bags: ws_px4_ros/essential_viz_bag /tf_static),
+  composed into this frame:
+    oak -> oak_rgb_camera_frame (identity) -> oak_right_camera_frame -> oak_left_camera_frame
+    oak_rgb_camera_frame -> oak_imu_frame
+  slam_navigation_launch.py publishes the same chain as TF in simulation (SIM_OAK_CHAIN): change
+  both together.
 
-  One rgbd_camera gives both images RTAB-Map needs from the same viewpoint with identical
-  timestamps (it uses exact sync), like the real left image + aligned depth. Gazebo publishes
-    /oak/rgbd/image        colour image          -> bridged to /oak/left/image_rect
-    /oak/rgbd/depth_image  32FC1 depth, metres   -> bridged to /oak/stereo/image_raw
-    /oak/rgbd/camera_info                        -> bridged to /oak/left|stereo/camera_info
-  (bridges in ws_px4_ros/launch/slam_navigation_launch.py). ego-planner converts metres to mm itself.
+  Like the real camera it has
+    - two mono cameras (global-shutter OV9282, used at 640x400). The images are what the real driver
+      publishes as rectified: no distortion, parallel axes, exactly 75 mm apart (the right camera is
+      the left one moved 75 mm along the baseline), and the real focal length (fx = fy = 399.88,
+      from the horizontal field of view). The principal point is the image centre (320, 200), not
+      the real camera's (304.6, 186.91).
+        /oak/left/image, /oak/left/camera_info     -> bridged to /oak/left/image_rect, ...
+        /oak/right/image, /oak/right/camera_info   -> bridged to /oak/right/image_rect, ...
+    The IR laser dot projector is not modelled: it is kept off on the real drone, because a pattern
+    that moves with the camera is bad for visual odometry. The stereo depth therefore depends on the
+    scene's own texture, as it does on the real drone.
+    - the IMU (BNO086, 250 Hz) at its real position and axes (oak_imu_frame).
+  Depth, two ways (slam_navigation_launch.py sim_depth): "rendered" takes Gazebo's depth from the
+  left camera's viewpoint; "stereo" computes it from the two images by stereo matching, as the real
+  camera does on the device. Either way oak_sim/sim_stereo_depth publishes it in the real format.
+
+  62.5 fps instead of the real 60: one frame every 4th physics step (16 ms). 60 fps does not divide
+  the 4 ms step and would give frames alternately 16 and 20 ms apart.
 -->
 <sdf version='1.9'>
   <model name='oak_d_pro'>
@@ -23,17 +38,17 @@
       <inertial>
         <mass>0.091</mass>
         <inertia>
-          <ixx>0.00001</ixx>
+          <ixx>0.00007</ixx>
           <ixy>0</ixy>
           <ixz>0</ixz>
-          <iyy>0.00007</iyy>
+          <iyy>0.00001</iyy>
           <iyz>0</iyz>
           <izz>0.00007</izz>
         </inertia>
       </inertial>
-      <!-- Body is centred 37.5 mm from the left camera (75 mm baseline) and sits behind the lenses -->
+      <!-- The body sits behind the lenses -->
       <visual name="oak_visual">
-        <pose>-0.011 -0.0375 0 0 0 0</pose>
+        <pose>-0.011 0 0 0 0 0</pose>
         <geometry>
           <box>
             <size>0.022 0.097 0.0295</size>
@@ -45,45 +60,102 @@
         </material>
       </visual>
       <collision name="oak_collision">
-        <pose>-0.011 -0.0375 0 0 0 0</pose>
+        <pose>-0.011 0 0 0 0 0</pose>
         <geometry>
           <box>
             <size>0.022 0.097 0.0295</size>
           </box>
         </geometry>
       </collision>
-      <sensor name="oak_rgbd" type="rgbd_camera">
+
+      <sensor name="oak_left" type="camera">
+        <pose>-0.001751 0.037644 -0.000515 -0.002607 0.001098 0.034026</pose>
         <gz_frame_id>oak_left_camera_optical_frame</gz_frame_id>
         <camera>
-          <horizontal_fov>1.3495</horizontal_fov>
+          <horizontal_fov>1.3497</horizontal_fov>
           <image>
             <width>640</width>
             <height>400</height>
+            <format>L8</format>
           </image>
           <clip>
-            <near>0.2</near>
-            <far>10.0</far>
+            <near>0.05</near>
+            <far>50.0</far>
           </clip>
-          <depth_camera>
-            <clip>
-              <near>0.2</near>
-              <far>10.0</far>
-            </clip>
-          </depth_camera>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.007</stddev>
+          </noise>
         </camera>
         <always_on>1</always_on>
-        <update_rate>60</update_rate>
+        <update_rate>62.5</update_rate>
         <visualize>false</visualize>
-        <topic>/oak/rgbd</topic>
+        <topic>/oak/left/image</topic>
       </sensor>
+
       <!--
-        The camera's built-in IMU (real: BMI270 at 250 Hz, camera_params.yaml). It moves with the
-        camera, so comparing it with the flight controller's IMU gives the tilt angle. Its axes here
-        are the link's (x forward, y left, z up); the launch file publishes that as oak_imu_frame.
-        Bridged to /oak/imu/data. The accelerometer bias on z is the real camera's measured constant
-        offset of about 0.33 m/s^2; which axis it is on is a guess.
+        Rendered depth from the left camera's viewpoint (32FC1 metres). slam_navigation_launch.py
+        sim_depth:=rendered uses it in place of the stereo-matched depth; oak_sim/sim_stereo_depth
+        then only gives it the real camera's format, range and disparity steps.
+      -->
+      <sensor name="oak_depth" type="depth_camera">
+        <pose>-0.001751 0.037644 -0.000515 -0.002607 0.001098 0.034026</pose>
+        <gz_frame_id>oak_left_camera_optical_frame</gz_frame_id>
+        <camera>
+          <horizontal_fov>1.3497</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>400</height>
+            <format>R_FLOAT32</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>50.0</far>
+          </clip>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>62.5</update_rate>
+        <visualize>false</visualize>
+        <topic>/oak/depth_rendered/image</topic>
+      </sensor>
+
+      <!-- The left camera moved 75 mm along its own -y axis (the baseline) -->
+      <sensor name="oak_right" type="camera">
+        <pose>0.000800 -0.037312 -0.000319 -0.002607 0.001098 0.034026</pose>
+        <gz_frame_id>oak_right_rect_optical_frame</gz_frame_id>
+        <camera>
+          <horizontal_fov>1.3497</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>400</height>
+            <format>L8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>50.0</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.007</stddev>
+          </noise>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>62.5</update_rate>
+        <visualize>false</visualize>
+        <topic>/oak/right/image</topic>
+      </sensor>
+
+      <!--
+        The camera's built-in IMU (real: BNO086 at 250 Hz, camera_params.yaml), at the real
+        oak_imu_frame pose: axes like an optical frame (z forward, x right, y down). It moves with the
+        camera, so comparing it with the flight controller's IMU gives the tilt angle. Bridged to
+        /oak/imu/data. The accelerometer bias is the real camera's measured constant offset of about
+        0.33 m/s^2; which axis it is on is a guess.
       -->
       <sensor name="oak_imu" type="imu">
+        <pose>-0.002 -0.03795 -0.00079 -1.570796 0 -1.570796</pose>
         <gz_frame_id>oak_imu_frame</gz_frame_id>
         <always_on>1</always_on>
         <update_rate>250</update_rate>
@@ -96,8 +168,8 @@
           </angular_velocity>
           <linear_acceleration>
             <x><noise type="gaussian"><mean>0.0</mean><stddev>0.03</stddev></noise></x>
-            <y><noise type="gaussian"><mean>0.0</mean><stddev>0.03</stddev></noise></y>
-            <z><noise type="gaussian"><mean>0.33</mean><stddev>0.03</stddev></noise></z>
+            <y><noise type="gaussian"><mean>0.33</mean><stddev>0.03</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0.0</mean><stddev>0.03</stddev></noise></z>
           </linear_acceleration>
         </imu>
       </sensor>

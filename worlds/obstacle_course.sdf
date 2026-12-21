@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sdf version="1.9">
+  <!--
+    Surfaces are textured, each obstacle with a different kind of pattern (bark, hazard stripes,
+    camouflage, corrugated sheet, planks, panels, posters, graffiti, tiles, ...) plus signs and
+    marks, on a concrete floor and blockwork corridor walls, each tinted by the obstacle's own colour. Every visual has its OWN texture
+    file, so no two places look alike (identical textures made RTAB-Map close loops between
+    different places). The files are not in git: obstacle_course_textures/generate_textures.py
+    makes every file this world names, and slam_navigation_launch.py runs it when any is missing. Without texture a camera has nothing to see: the simulated OAK-D Pro's
+    stereo depth and visual odometry both need it, as they do in the real world. A texture is laid
+    once over each face, so long boxes are cut into visuals of at most 4 m (collisions are whole).
+  -->
   <world name="obstacle_course">
     <physics type="ode">
       <max_step_size>0.004</max_step_size>
@@ -33,7 +43,9 @@
             <contact/>
           </surface>
         </collision>
+        <!-- Far ground, plain, just below the textured tiles -->
         <visual name="visual">
+          <pose>0 0 -0.01 0 0 0</pose>
           <geometry>
             <plane>
               <normal>0 0 1</normal>
@@ -43,9 +55,37 @@
           <material>
             <ambient>0.8 0.8 0.8 1</ambient>
             <diffuse>0.8 0.8 0.8 1</diffuse>
-            <specular>0.8 0.8 0.8 1</specular>
+            <specular>0.05 0.05 0.05 1</specular>
           </material>
         </visual>
+        <!-- Concrete floor: 8 m tiles over x -12..60, y -12..12, every tile with its own texture -->
+        <visual name="floor_0"><pose>-8 -8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_1"><pose>-8 0 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_2"><pose>-8 8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_02.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_3"><pose>0 -8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_03.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_4"><pose>0 0 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_04.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_5"><pose>0 8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_05.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_6"><pose>8 -8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_06.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_7"><pose>8 0 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_07.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_8"><pose>8 8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_08.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_9"><pose>16 -8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_09.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_10"><pose>16 0 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_10.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_11"><pose>16 8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_11.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_12"><pose>24 -8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_12.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_13"><pose>24 0 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_13.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_14"><pose>24 8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_14.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_15"><pose>32 -8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_15.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_16"><pose>32 0 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_16.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_17"><pose>32 8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_17.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_18"><pose>40 -8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_18.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_19"><pose>40 0 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_19.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_20"><pose>40 8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_20.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_21"><pose>48 -8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_21.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_22"><pose>48 0 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_22.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_23"><pose>48 8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_23.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_24"><pose>56 -8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_24.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_25"><pose>56 0 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_25.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+        <visual name="floor_26"><pose>56 8 0 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>obstacle_course_textures/concrete_26.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
         <pose>0 0 0 0 -0 0</pose>
         <inertial>
           <pose>0 0 0 0 -0 0</pose>
@@ -75,13 +115,136 @@
             <box><size>43 0.3 4</size></box>
           </geometry>
         </collision>
-        <visual name="visual">
+        <visual name="visual_0">
+          <pose>-19.5455 0 0 0 0 0</pose>
           <geometry>
-            <box><size>43 0.3 4</size></box>
+            <box><size>3.90909 0.3 4</size></box>
           </geometry>
           <material>
             <ambient>0.55 0.55 0.6 1</ambient>
             <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_left_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <pose>-15.6364 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_left_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_2">
+          <pose>-11.7273 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_left_02.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_3">
+          <pose>-7.81818 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_left_03.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_4">
+          <pose>-3.90909 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_left_04.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_5">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_left_05.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_6">
+          <pose>3.90909 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_left_06.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_7">
+          <pose>7.81818 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_left_07.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_8">
+          <pose>11.7273 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_left_08.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_9">
+          <pose>15.6364 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_left_09.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_10">
+          <pose>19.5455 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_left_10.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -95,13 +258,136 @@
             <box><size>43 0.3 4</size></box>
           </geometry>
         </collision>
-        <visual name="visual">
+        <visual name="visual_0">
+          <pose>-19.5455 0 0 0 0 0</pose>
           <geometry>
-            <box><size>43 0.3 4</size></box>
+            <box><size>3.90909 0.3 4</size></box>
           </geometry>
           <material>
             <ambient>0.55 0.55 0.6 1</ambient>
             <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_right_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <pose>-15.6364 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_right_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_2">
+          <pose>-11.7273 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_right_02.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_3">
+          <pose>-7.81818 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_right_03.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_4">
+          <pose>-3.90909 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_right_04.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_5">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_right_05.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_6">
+          <pose>3.90909 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_right_06.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_7">
+          <pose>7.81818 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_right_07.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_8">
+          <pose>11.7273 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_right_08.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_9">
+          <pose>15.6364 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_right_09.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_10">
+          <pose>19.5455 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>3.90909 0.3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.6 1</ambient>
+            <diffuse>0.55 0.55 0.6 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_corridor_wall_right_10.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -124,6 +410,8 @@
           <material>
             <ambient>0.8 0.2 0.2 1</ambient>
             <diffuse>0.8 0.2 0.2 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/bark_slalom_pillar_1_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -144,6 +432,8 @@
           <material>
             <ambient>0.2 0.6 0.8 1</ambient>
             <diffuse>0.2 0.6 0.8 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/stripes_slalom_pillar_2_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -164,6 +454,8 @@
           <material>
             <ambient>0.9 0.6 0.1 1</ambient>
             <diffuse>0.9 0.6 0.1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/camo_slalom_pillar_3_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -184,6 +476,8 @@
           <material>
             <ambient>0.5 0.2 0.7 1</ambient>
             <diffuse>0.5 0.2 0.7 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/corrugated_slalom_pillar_4_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -204,6 +498,8 @@
           <material>
             <ambient>0.2 0.7 0.4 1</ambient>
             <diffuse>0.2 0.7 0.4 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/spots_slalom_pillar_5_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -226,6 +522,8 @@
           <material>
             <ambient>0.3 0.7 0.3 1</ambient>
             <diffuse>0.3 0.7 0.3 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/plywood_box_1_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -246,6 +544,8 @@
           <material>
             <ambient>0.7 0.3 0.7 1</ambient>
             <diffuse>0.7 0.3 0.7 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/panels_box_2_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -266,6 +566,8 @@
           <material>
             <ambient>0.9 0.8 0.2 1</ambient>
             <diffuse>0.9 0.8 0.2 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/checker_box_3_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -286,6 +588,8 @@
           <material>
             <ambient>0.8 0.4 0.2 1</ambient>
             <diffuse>0.8 0.4 0.2 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/graffiti_box_4_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -306,6 +610,8 @@
           <material>
             <ambient>0.2 0.5 0.9 1</ambient>
             <diffuse>0.2 0.5 0.9 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/planks_box_5_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -326,6 +632,8 @@
           <material>
             <ambient>0.6 0.6 0.2 1</ambient>
             <diffuse>0.6 0.6 0.2 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/posters_box_6_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -349,6 +657,8 @@
           <material>
             <ambient>0.6 0.5 0.4 1</ambient>
             <diffuse>0.6 0.5 0.4 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/graffiti_chicane_wall_a_left_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -362,13 +672,28 @@
             <box><size>0.3 8 4</size></box>
           </geometry>
         </collision>
-        <visual name="visual">
+        <visual name="visual_0">
+          <pose>0 -2 0 0 0 0</pose>
           <geometry>
-            <box><size>0.3 8 4</size></box>
+            <box><size>0.3 4 4</size></box>
           </geometry>
           <material>
             <ambient>0.6 0.5 0.4 1</ambient>
             <diffuse>0.6 0.5 0.4 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/posters_chicane_wall_a_right_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <pose>0 2 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.3 4 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.6 0.5 0.4 1</ambient>
+            <diffuse>0.6 0.5 0.4 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/posters_chicane_wall_a_right_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -383,13 +708,28 @@
             <box><size>0.3 8 4</size></box>
           </geometry>
         </collision>
-        <visual name="visual">
+        <visual name="visual_0">
+          <pose>0 -2 0 0 0 0</pose>
           <geometry>
-            <box><size>0.3 8 4</size></box>
+            <box><size>0.3 4 4</size></box>
           </geometry>
           <material>
             <ambient>0.5 0.45 0.4 1</ambient>
             <diffuse>0.5 0.45 0.4 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/planks_chicane_wall_b_left_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <pose>0 2 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.3 4 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.45 0.4 1</ambient>
+            <diffuse>0.5 0.45 0.4 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/planks_chicane_wall_b_left_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -410,6 +750,8 @@
           <material>
             <ambient>0.5 0.45 0.4 1</ambient>
             <diffuse>0.5 0.45 0.4 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/panels_chicane_wall_b_right_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -426,13 +768,52 @@
             <box><size>0.3 14 0.8</size></box>
           </geometry>
         </collision>
-        <visual name="visual">
+        <visual name="visual_0">
+          <pose>0 -5.25 0 0 0 0</pose>
           <geometry>
-            <box><size>0.3 14 0.8</size></box>
+            <box><size>0.3 3.5 0.8</size></box>
           </geometry>
           <material>
             <ambient>0.4 0.4 0.4 1</ambient>
             <diffuse>0.4 0.4 0.4 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/stripes_squeeze_knee_wall_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <pose>0 -1.75 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.3 3.5 0.8</size></box>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/stripes_squeeze_knee_wall_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_2">
+          <pose>0 1.75 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.3 3.5 0.8</size></box>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/stripes_squeeze_knee_wall_02.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_3">
+          <pose>0 5.25 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.3 3.5 0.8</size></box>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/stripes_squeeze_knee_wall_03.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -446,13 +827,52 @@
             <box><size>0.4 14 0.4</size></box>
           </geometry>
         </collision>
-        <visual name="visual">
+        <visual name="visual_0">
+          <pose>0 -5.25 0 0 0 0</pose>
           <geometry>
-            <box><size>0.4 14 0.4</size></box>
+            <box><size>0.4 3.5 0.4</size></box>
           </geometry>
           <material>
             <ambient>0.8 0.4 0.1 1</ambient>
             <diffuse>0.8 0.4 0.1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/scuffed_paint_squeeze_overhead_beam_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <pose>0 -1.75 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.4 3.5 0.4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.4 0.1 1</ambient>
+            <diffuse>0.8 0.4 0.1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/scuffed_paint_squeeze_overhead_beam_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_2">
+          <pose>0 1.75 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.4 3.5 0.4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.4 0.1 1</ambient>
+            <diffuse>0.8 0.4 0.1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/scuffed_paint_squeeze_overhead_beam_02.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_3">
+          <pose>0 5.25 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.4 3.5 0.4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.4 0.1 1</ambient>
+            <diffuse>0.8 0.4 0.1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/scuffed_paint_squeeze_overhead_beam_03.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -468,13 +888,28 @@
             <box><size>0.4 6 4</size></box>
           </geometry>
         </collision>
-        <visual name="visual">
+        <visual name="visual_0">
+          <pose>0 -1.5 0 0 0 0</pose>
           <geometry>
-            <box><size>0.4 6 4</size></box>
+            <box><size>0.4 3 4</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.3 0.8 1</ambient>
             <diffuse>0.2 0.3 0.8 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/checker_gate_wall_left_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <pose>0 1.5 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.4 3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.2 0.3 0.8 1</ambient>
+            <diffuse>0.2 0.3 0.8 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/checker_gate_wall_left_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -488,13 +923,28 @@
             <box><size>0.4 6 4</size></box>
           </geometry>
         </collision>
-        <visual name="visual">
+        <visual name="visual_0">
+          <pose>0 -1.5 0 0 0 0</pose>
           <geometry>
-            <box><size>0.4 6 4</size></box>
+            <box><size>0.4 3 4</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.3 0.8 1</ambient>
             <diffuse>0.2 0.3 0.8 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/camo_gate_wall_right_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <pose>0 1.5 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.4 3 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.2 0.3 0.8 1</ambient>
+            <diffuse>0.2 0.3 0.8 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/camo_gate_wall_right_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -515,6 +965,8 @@
           <material>
             <ambient>0.2 0.3 0.8 1</ambient>
             <diffuse>0.2 0.3 0.8 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/stripes_gate_lintel_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -532,13 +984,40 @@
             <box><size>0.3 9 0.3</size></box>
           </geometry>
         </collision>
-        <visual name="visual">
+        <visual name="visual_0">
+          <pose>0 -3 0 0 0 0</pose>
           <geometry>
-            <box><size>0.3 9 0.3</size></box>
+            <box><size>0.3 3 0.3</size></box>
           </geometry>
           <material>
             <ambient>0.9 0.3 0.5 1</ambient>
             <diffuse>0.9 0.3 0.5 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/stripes_diagonal_beam_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.3 3 0.3</size></box>
+          </geometry>
+          <material>
+            <ambient>0.9 0.3 0.5 1</ambient>
+            <diffuse>0.9 0.3 0.5 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/stripes_diagonal_beam_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_2">
+          <pose>0 3 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.3 3 0.3</size></box>
+          </geometry>
+          <material>
+            <ambient>0.9 0.3 0.5 1</ambient>
+            <diffuse>0.9 0.3 0.5 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/stripes_diagonal_beam_02.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -559,6 +1038,8 @@
           <material>
             <ambient>0.1 0.8 0.5 1</ambient>
             <diffuse>0.1 0.8 0.5 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/spots_finish_beam_left_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -579,11 +1060,43 @@
           <material>
             <ambient>0.1 0.8 0.5 1</ambient>
             <diffuse>0.1 0.8 0.5 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/corrugated_finish_beam_right_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
     </model>
 
+    <!--
+      Fill lights, no shadows. The sun alone comes from one side and leaves every face that looks
+      back down the course in shadow, where its texture is too dark for a camera. Real spaces are
+      lit from many directions (sky, walls, floor); these three stand in for that: one along the
+      course, one against it and one from the other side.
+    -->
+    <light name="fill_forward" type="directional">
+      <pose>0 0 400 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <intensity>1</intensity>
+      <direction>0.75 -0.2 -0.6</direction>
+      <diffuse>0.55 0.55 0.55 1</diffuse>
+      <specular>0.05 0.05 0.05 1</specular>
+    </light>
+    <light name="fill_backward" type="directional">
+      <pose>0 0 400 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.75 0.2 -0.6</direction>
+      <diffuse>0.45 0.45 0.45 1</diffuse>
+      <specular>0.05 0.05 0.05 1</specular>
+    </light>
+    <light name="fill_side" type="directional">
+      <pose>0 0 400 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <intensity>1</intensity>
+      <direction>0.1 -0.7 -0.7</direction>
+      <diffuse>0.4 0.4 0.4 1</diffuse>
+      <specular>0.05 0.05 0.05 1</specular>
+    </light>
     <light name="sunUTC" type="directional">
       <pose>0 0 500 0 -0 0</pose>
       <cast_shadows>true</cast_shadows>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   QAV250 with the sensors of the real arl-canopy-drone vehicle, for airframe 4250_gz_qav250_oakdpro:
-    - OAK-D Pro depth (forward, upside down, tilted down)
+    - OAK-D Pro (forward, upside down) on a tilt joint: mono stereo pair, rendered depth, IMU
     - downward optical flow + rangefinder (EKF2_OF_CTRL 1, EKF2_RNG_CTRL 2 in the real params)
     - model pose publisher: ground truth used as simulated Vicon (/model/qav250_oakdpro_0/pose)
 -->
@@ -13,26 +13,19 @@
     </include>
 
     <!--
-      Real left-camera pose relative to base_link, composed from the /tf_static chain in
-      bags/essential_viz_bag (base_link -> oak -> oak_rgb_camera_frame -> oak_right_camera_frame
-      -> oak_left_camera_frame): 0.108359 -0.037638 0.000805 3.133212 0.166879 -0.034505.
-      The camera is at that pose when the tilt joint below is at -9.56 deg, where
-      slam_navigation_launch.py parks it at start-up (tilt_start_deg). The launch file publishes the
-      tilt_link and oak_link poses below as TF (SIM_TILT_BASE_TF, SIM_TILT_TO_CAMERA_TF): change both
-      together.
-    -->
-    <!--
-      Camera tilt mount (stands in for the rack and pinion): the camera sits on tilt_link, which
-      turns about its own y axis on camera_tilt_joint.
-        joint angle 0      = camera level, looking straight forward on the drone
-        positive           = camera looks up; hard stops at -90 and +90 deg
-        joint angle -0.166879 rad (-9.56 deg) reproduces the fixed mount pose above exactly
-          (0.108359 -0.037638 0.000805 3.133212 0.166879 -0.034505 relative to base_link).
-      tilt_link is yawed by the mount's yaw so that this holds. Its origin is the pivot axis:
-      PLACEHOLDER, 20 mm behind the camera body centre; replace with the real mount's geometry.
+      Camera tilt mount (stands in for the rack and pinion), which replaces the real drone's fixed
+      mount. The camera sits on tilt_link, which turns about its own y axis on camera_tilt_joint.
+        joint angle 0  = camera level, looking straight forward on the drone (where it starts)
+        positive       = camera looks up; hard stops at -90 and +90 deg
+      The camera's pitch is this joint and nothing else. Position, roll (upside down) and yaw come
+      from the cam_* defaults in slam_navigation_launch.py (cam_pos 0.11 0 0, cam_roll 3.1072,
+      cam_yaw 0.0234; cam_pitch is not used). The launch file publishes the same numbers as TF
+      (base_link -> tilt_base, tilt_link -> oak): change both together.
+      tilt_link is yawed by the mount's yaw. Its origin is the pivot axis: PLACEHOLDER, 20 mm
+      behind the camera body's centre (31 mm behind the oak frame); replace with the real mount.
     -->
     <link name="tilt_link">
-      <pose relative_to="base_link">0.079049 0.000895 0.005644 0 0 -0.034505</pose>
+      <pose relative_to="base_link">0.079008 -0.000725 0 0 0 0.0234</pose>
       <inertial>
         <mass>0.02</mass>
         <inertia>
@@ -75,7 +68,7 @@
     </joint>
     <include merge='true'>
       <uri>model://oak_d_pro</uri>
-      <pose relative_to="tilt_link">0.031 -0.037499 0.000314 3.133212 0 0</pose>
+      <pose relative_to="tilt_link">0.031 0 0 3.1072 0 0</pose>
     </include>
     <joint name="oak_joint" type="fixed">
       <parent>tilt_link</parent>

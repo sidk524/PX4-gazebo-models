@@ -12,7 +12,7 @@
 <sdf version='1.9'>
   <model name='qav250'>
     <!-- No model pose: the model frame is base_link, so the ground-truth model pose (simulated
-         Vicon) is the base_link pose. The airframe spawns it 0.06 m up (PX4_GZ_MODEL_POSE). -->
+         Vicon) is the base_link pose. The airframe spawns it 0.055 m up (PX4_GZ_MODEL_POSE). -->
     <self_collide>false</self_collide>
     <static>false</static>
     <link name="base_link">
