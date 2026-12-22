@@ -106,6 +106,67 @@
     </model>
 
     <!-- ===== Corridor walls (y = +/-7, 4 m tall): no going around stages ===== -->
+    <!-- Closes the course 4 m behind the finish (46, 0). Without it the camera saw only floor and empty sky
+         at the goal, and Isaac VIO lost its position there. -->
+    <model name="end_wall">
+      <static>true</static>
+      <pose>50 0 2 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box><size>0.3 16 4</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 -6 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.3 4 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.65 1</ambient>
+            <diffuse>0.65 0.65 0.65 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/blockwork_end_wall_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <pose>0 -2 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.3 4 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.65 1</ambient>
+            <diffuse>0.65 0.65 0.65 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/posters_end_wall_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_2">
+          <pose>0 2 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.3 4 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.65 1</ambient>
+            <diffuse>0.65 0.65 0.65 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/graffiti_end_wall_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="visual_3">
+          <pose>0 6 0 0 0 0</pose>
+          <geometry>
+            <box><size>0.3 4 4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.65 1</ambient>
+            <diffuse>0.65 0.65 0.65 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr><metal><albedo_map>obstacle_course_textures/panels_end_wall_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
     <model name="corridor_wall_left">
       <static>true</static>
       <pose>24.5 -7 2 0 0 0</pose>
