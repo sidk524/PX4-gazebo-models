@@ -7,7 +7,7 @@ The world's obstacles used to be flat single colours, which gives a camera nothi
 depth finds no matches and visual odometry no features. These are grey detail maps in the style of
 real and man-made surfaces: a concrete floor, and for the obstacles very different kinds (bark,
 plywood, blockwork, scuffed paint, hazard stripes, tiles, planks, corrugated sheet, camouflage,
-panels, spots, graffiti, posters), each with signs and marks on top. Detail runs from a few
+panels, spots, graffiti, posters, dense collage), each with signs and marks on top. Detail runs from a few
 millimetres to about a metre. The world multiplies
 them by each obstacle's own colour (material diffuse).
 
@@ -245,6 +245,21 @@ def posters(rng, name):
     save(name, img + rng.normal(0, 0.02, (N, N)).astype(np.float32))
 
 
+def collage(rng, name):
+    """Overlapping shapes from 0.4 m down to 1 cm, high contrast: plenty to see even with the camera close to it."""
+    img = 0.55 + 0.15 * fractal(rng, 8)
+    for size, count in ((N // 10, 60), (N // 24, 400), (N // 60, 1800), (N // 160, 5000)):
+        for _ in range(count):
+            c = rng.uniform(0, N, 2); r = rng.uniform(0.5, 1.0) * size; tone = float(rng.uniform(0.05, 1.0))
+            if rng.random() < 0.3:
+                cv2.circle(img, (int(c[0]), int(c[1])), max(1, int(r / 2)), tone, -1, lineType=cv2.LINE_AA)
+            else:
+                ang = np.sort(rng.uniform(0, 2 * np.pi, int(rng.integers(3, 6))))
+                pts = c + r * np.stack([np.cos(ang), np.sin(ang)], 1)
+                cv2.fillPoly(img, [pts.astype(np.int32)], tone, lineType=cv2.LINE_AA)
+    save(name, img + rng.normal(0, 0.02, (N, N)).astype(np.float32))
+
+
 def marks(rng, img):
     """Signs on top of any surface: numbers, letters, arrows, labels. Different on every surface."""
     for _ in range(int(rng.integers(3, 8))):
@@ -269,7 +284,7 @@ def marks(rng, img):
 
 KINDS = {"concrete": concrete, "blockwork": blockwork, "bark": bark, "plywood": plywood, "scuffed_paint": scuffed_paint,
          "stripes": stripes, "checker": checker, "planks": planks, "corrugated": corrugated, "camo": camo,
-         "panels": panels, "spots": spots, "graffiti": graffiti, "posters": posters}
+         "panels": panels, "spots": spots, "graffiti": graffiti, "posters": posters, "collage": collage}
 MARKED = True   # set per file in main(): signs are added to obstacles, not to the floor
 
 

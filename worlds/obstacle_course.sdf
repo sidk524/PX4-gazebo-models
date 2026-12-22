@@ -714,10 +714,10 @@
             <box><size>0.3 4 4</size></box>
           </geometry>
           <material>
-            <ambient>0.5 0.45 0.4 1</ambient>
-            <diffuse>0.5 0.45 0.4 1</diffuse>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
             <specular>0.05 0.05 0.05 1</specular>
-            <pbr><metal><albedo_map>obstacle_course_textures/planks_chicane_wall_b_left_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+            <pbr><metal><albedo_map>obstacle_course_textures/collage_chicane_wall_b_left_00.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
         <visual name="visual_1">
@@ -726,10 +726,10 @@
             <box><size>0.3 4 4</size></box>
           </geometry>
           <material>
-            <ambient>0.5 0.45 0.4 1</ambient>
-            <diffuse>0.5 0.45 0.4 1</diffuse>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
             <specular>0.05 0.05 0.05 1</specular>
-            <pbr><metal><albedo_map>obstacle_course_textures/planks_chicane_wall_b_left_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
+            <pbr><metal><albedo_map>obstacle_course_textures/collage_chicane_wall_b_left_01.jpg</albedo_map><roughness>0.9</roughness><metalness>0.0</metalness></metal></pbr>
           </material>
         </visual>
       </link>
